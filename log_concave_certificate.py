@@ -27,11 +27,12 @@ def build() -> dict[str, object]:
         matrix = sp.Matrix(design)
         prior_precision = sp.diag(*[sp.Rational(index + 2, index + 1) for index in range(matrix.cols)])
         posterior_curvature_floor = prior_precision + matrix.T * matrix
+        leading_minors = [posterior_curvature_floor[:size, :size].det() for size in range(1, matrix.cols + 1)]
         posterior_examples.append(
             {
                 "dimension": matrix.cols,
                 "observations": matrix.rows,
-                "curvature_floor_positive_definite": all(value > 0 for value in posterior_curvature_floor.eigenvals()),
+                "curvature_floor_positive_definite": all(bool(value > 0) for value in leading_minors),
                 "precision_update_rank_at_most_observations": (matrix.T * matrix).rank() <= matrix.rows,
                 "curvature_floor": [[str(value) for value in row] for row in posterior_curvature_floor.tolist()],
             }
