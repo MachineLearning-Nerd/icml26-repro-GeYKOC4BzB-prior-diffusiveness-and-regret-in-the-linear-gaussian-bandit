@@ -13,19 +13,16 @@ def _():
 @app.cell
 def _(mo):
     mo.md(
-        r"""
-        # Prior diffusiveness: evidence before explanation
-
-        **Final reproduction verdicts:** Claims 1, 2, 4, and 5 are `VERIFIED`; Claim 3 is `FALSIFIED` as registered. The live judge score remains 4/10 until reevaluation.
-
-        | Evidence | Result |
-        |---|---:|
-        | Continuous-ball Gaussian TS | 5,280 paths / 3,532,800 decisions |
-        | Largest mean / exact Theorem 1 bound | 0.0793 |
-        | Claim 3 violation factor | 36,191× |
-        | Lower-bound policy audit | 12,800 paths |
-        | Non-Gaussian adaptive vs frozen slopes | 0.318 vs 0.925 |
-        """
+        "# Prior diffusiveness: evidence before explanation\n\n"
+        "**Final reproduction verdicts:** Claims 1, 2, 4, and 5 are `VERIFIED`; "
+        "Claim 3 is `FALSIFIED` as registered. The live judge score remains 4/10 until reevaluation.\n\n"
+        "| Evidence | Result |\n"
+        "|---|---:|\n"
+        "| Continuous-ball Gaussian TS | 5,280 paths / 3,532,800 decisions |\n"
+        "| Largest mean / exact Theorem 1 bound | 0.0793 |\n"
+        "| Claim 3 violation factor | 36,191× |\n"
+        "| Lower-bound policy audit | 12,800 paths |\n"
+        "| Non-Gaussian adaptive vs frozen slopes | 0.318 vs 0.925 |"
     )
     return
 
@@ -59,17 +56,16 @@ def _(claims, mo, selected):
 @app.cell
 def _(mo):
     mo.md(
-        r"""
-        ## Why Claim 3 is different
-
-        The registration states a log-determinant-only bound. For `d=T=12`, `V0=10^-6 I`, `p=1`, and coordinate-basis updates, its left side is `12,000,000` and its right side is `331.572277`. The paper includes an additional positive trace correction, making the complete right side `18,000,313.572`.
-
-        This notebook embeds the completed evidence; no expensive experiment is required to read it. To regenerate formally, use the repository's locked command on the designated compute:
-
-        ```bash
-        uv sync --frozen --no-dev && uv run --frozen --no-sync python reproduce.py
-        ```
-        """
+        "## Why Claim 3 is different\n\n"
+        "The registration states a log-determinant-only bound. For `d=T=12`, `V0=10^-6 I`, "
+        "`p=1`, and coordinate-basis updates, its left side is `12,000,000` and its right side is "
+        "`331.572277`. The paper includes an additional positive trace correction, making the complete "
+        "right side `18,000,313.572`.\n\n"
+        "This notebook embeds the completed evidence; no expensive experiment is required to read it. "
+        "To regenerate formally, use the repository's locked command on the designated compute:\n\n"
+        "```bash\n"
+        "uv sync --frozen --no-dev && uv run --frozen --no-sync python reproduce.py\n"
+        "```"
     )
     return
 
