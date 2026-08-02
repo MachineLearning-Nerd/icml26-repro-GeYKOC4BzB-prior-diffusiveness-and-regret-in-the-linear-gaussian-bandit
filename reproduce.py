@@ -15,6 +15,7 @@ from pathlib import Path
 import continuous_ball
 import lower_bound_certificate
 import lower_bound_policies
+import non_gaussian_grid
 import symbolic_certificate
 
 
@@ -270,8 +271,42 @@ def main() -> None:
     print("BEGIN_ARTIFACT claim-4/policy_rank_audit.json")
     print(json.dumps(policy_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claim-4/policy_rank_audit.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values())
-    print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED all_gates_pass=" + str(all_gates))
+    non_gaussian = non_gaussian_grid.run(max(1, workers))
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as handle:
+        json.dump(non_gaussian, handle)
+        non_gaussian_path = handle.name
+    non_gaussian_checked = subprocess.run([sys.executable, "non_gaussian_checker.py", "--mode", "evidence", "--evidence", non_gaussian_path], capture_output=True, text=True, check=False)
+    os.unlink(non_gaussian_path)
+    non_gaussian_laplace = subprocess.run([sys.executable, "non_gaussian_checker.py", "--mode", "laplace-control"], capture_output=True, text=True, check=False)
+    non_gaussian_checker_output = json.loads(non_gaussian_checked.stdout)
+    non_gaussian_laplace_output = json.loads(non_gaussian_laplace.stdout)
+    non_gaussian_gates = {
+        "independent_checker_passes": non_gaussian_checked.returncode == 0 and non_gaussian_checker_output["passed"] is True,
+        "laplace_control_exits_nonzero": non_gaussian_laplace.returncode != 0 and non_gaussian_laplace_output["passed"] is False,
+        "prior_and_noise_are_genuinely_non_gaussian": non_gaussian["design"]["prior_and_noise_genuinely_non_gaussian"] is True,
+        "resolution_audit_passes": non_gaussian["summary"]["resolution_51_to_71_relative_change"] < 0.25,
+        "adaptive_vs_frozen_control_separates": non_gaussian["summary"]["adaptive_horizon_slope"] < 0.85 and non_gaussian["summary"]["frozen_control_horizon_slope"] > 0.90,
+    }
+    non_gaussian_evidence = {
+        "claim": 5,
+        "status": "FAITHFUL_CORROBORATION",
+        "scope": "genuinely non-Gaussian strongly-log-concave prior and noise with grid-converged d=2 posterior Thompson sampling; not a proof of the unspecified-constant universal theorem",
+        "experiment": non_gaussian,
+        "independent_checker": non_gaussian_checker_output,
+        "negative_control": {
+            "exit_code": non_gaussian_laplace.returncode,
+            "output": non_gaussian_laplace_output,
+            "expected": "nonzero because Laplace noise is outside the strong-log-concavity assumption",
+        },
+        "gates": non_gaussian_gates,
+        "compute": cpu,
+        "runtime_seconds": time.perf_counter() - started,
+    }
+    print("BEGIN_ARTIFACT claim-5/non_gaussian_grid.json")
+    print(json.dumps(non_gaussian_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claim-5/non_gaussian_grid.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values()) and all(non_gaussian_gates.values())
+    print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED claim5=FAITHFUL_CORROBORATION all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)
 
