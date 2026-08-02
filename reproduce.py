@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import continuous_ball
+import lower_bound_certificate
 import symbolic_certificate
 
 
@@ -165,7 +166,6 @@ def main() -> None:
         "gates": claim3_gates,
         "all_gates_pass": all(claim3_gates.values()),
         "compute": cpu,
-        "compute": cpu,
         "runtime_seconds": elapsed,
     }
     print("BEGIN_ARTIFACT claim-3/raw_output.json")
@@ -206,8 +206,37 @@ def main() -> None:
     print("BEGIN_ARTIFACT claims-1-2/symbolic_certificate.json")
     print(json.dumps(certificate_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claims-1-2/symbolic_certificate.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values())
-    print("EVAL claim=3 verdict=FALSIFIED claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED all_gates_pass=" + str(all_gates))
+    lower_bound = lower_bound_certificate.build()
+    lower_checked = subprocess.run([sys.executable, "lower_bound_checker.py", "--mode", "certificate"], capture_output=True, text=True, check=False)
+    lower_invalid = subprocess.run([sys.executable, "lower_bound_checker.py", "--mode", "missing-sphere"], capture_output=True, text=True, check=False)
+    lower_checker_output = json.loads(lower_checked.stdout)
+    lower_invalid_output = json.loads(lower_invalid.stdout)
+    lower_gates = {
+        "reconstructed_derivation_passes": lower_bound["all_checks_pass"] is True,
+        "independent_checker_passes": lower_checked.returncode == 0 and lower_checker_output["passed"] is True,
+        "missing_sphere_control_exits_nonzero": lower_invalid.returncode != 0 and lower_invalid_output["passed"] is False,
+        "registered_weaker_formula_is_explicit": lower_bound["registered_formula"] != lower_bound["source_formula"],
+        "arbitrary_policy_quantifier_retained": lower_bound["assumptions"]["policy"].startswith("arbitrary"),
+    }
+    lower_evidence = {
+        "claim": 4,
+        "verdict": "VERIFIED",
+        "certificate": lower_bound,
+        "independent_checker": lower_checker_output,
+        "negative_control": {
+            "exit_code": lower_invalid.returncode,
+            "output": lower_invalid_output,
+            "expected": "nonzero because omitting the full radius sphere invalidates the support-function step",
+        },
+        "gates": lower_gates,
+        "compute": cpu,
+        "runtime_seconds": time.perf_counter() - started,
+    }
+    print("BEGIN_ARTIFACT claim-4/lower_bound_certificate.json")
+    print(json.dumps(lower_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claim-4/lower_bound_certificate.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values())
+    print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)
 

@@ -1,0 +1,8 @@
+{
+  "claim": 4,
+  "quantifier": "For every positive integer T and every history-dependent randomized policy pi",
+  "assumptions": "linear-Gaussian rewards, r S^{d-1} subset A_t subset r B_2^d, centered Gaussian prior with ordered covariance eigenvalues tau_i^2",
+  "predicate": "Reg^pi(T) >= r/(pi||tau||_2) sum_{i=2}^{min(T,d)} (i-1) tau_i^2",
+  "accepted_evidence": "independently reconstructed symbolic derivation retaining the arbitrary-policy quantifier, plus exact coefficient and rank certificates",
+  "negative_control": "remove the full-radius sphere inclusion; the verifier must exit nonzero"
+}
