@@ -1,0 +1,8 @@
+{
+  "claim_id": 2,
+  "source_anchor": "analysis.tex:44-68; Corollary 2",
+  "assumptions": ["all Theorem 1 assumptions", "C1 and C2 contribute only polylogarithmic factors"],
+  "predicate": "the prior term reduces by Tr(Sigma0^(1/2)) <= sqrt(d Tr(Sigma0)) to an additive d r sqrt(Tr(Sigma0)) term without sqrt(T)",
+  "negative_control": "a frozen-posterior policy should have near-linear cumulative regret"
+}
+

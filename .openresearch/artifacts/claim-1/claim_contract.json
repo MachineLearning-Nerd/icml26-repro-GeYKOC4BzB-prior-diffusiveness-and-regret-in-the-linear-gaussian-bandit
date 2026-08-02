@@ -1,0 +1,9 @@
+{
+  "claim_id": 1,
+  "source_anchor": "analysis.tex:25-42; Theorem 1; HTML #Thmtheorem1",
+  "assumptions": ["theta_* ~ N(0,Sigma0)", "Sigma0 positive definite", "A is a subset of the radius-r Euclidean ball", "Gaussian noise variance sigma^2", "Thompson sampling uses the exact posterior"],
+  "quantifier": "for every positive integer horizon and every instance satisfying the assumptions",
+  "predicate": "Bayesian regret is at most the source-exact three-term bound using C1 and C2",
+  "experiment_scope": "non-circular finite corroboration only; universal verification requires the symbolic proof-dependency route"
+}
+

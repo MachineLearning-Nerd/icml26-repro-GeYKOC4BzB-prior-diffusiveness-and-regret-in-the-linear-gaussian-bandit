@@ -1,0 +1,16 @@
+{
+  "run_id": "de0024fb-2880-4f46-a731-79d95904e9a7",
+  "git_sha": "be99d9f5e677a2d5453b2502d008bf87e8742f8a",
+  "verdict": "FALSIFIED",
+  "all_gates_pass": true,
+  "potential_lhs": 12000000.0,
+  "registered_truncated_rhs": 331.57227739113057,
+  "truncated_violation_factor": 36191.204205665585,
+  "paper_full_rhs": 18000313.57229539,
+  "independent_checker_passed": true,
+  "negative_control_exit_code": 1,
+  "scientific_runtime_seconds": 0.08168671200000688,
+  "selected_flavor": "cpu-upgrade",
+  "nvidia_smi_present": false
+}
+
