@@ -14,6 +14,7 @@ from pathlib import Path
 
 import continuous_ball
 import lower_bound_certificate
+import lower_bound_policies
 import symbolic_certificate
 
 
@@ -235,7 +236,41 @@ def main() -> None:
     print("BEGIN_ARTIFACT claim-4/lower_bound_certificate.json")
     print(json.dumps(lower_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claim-4/lower_bound_certificate.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values())
+    policy_audit = lower_bound_policies.run(max(1, workers))
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as handle:
+        json.dump(policy_audit, handle)
+        policy_path = handle.name
+    policy_checked = subprocess.run([sys.executable, "rank_audit_checker.py", "--mode", "evidence", "--evidence", policy_path], capture_output=True, text=True, check=False)
+    os.unlink(policy_path)
+    clairvoyant = subprocess.run([sys.executable, "rank_audit_checker.py", "--mode", "clairvoyant-control"], capture_output=True, text=True, check=False)
+    policy_checker_output = json.loads(policy_checked.stdout)
+    clairvoyant_output = json.loads(clairvoyant.stdout)
+    policy_gates = {
+        "independent_checker_passes": policy_checked.returncode == 0 and policy_checker_output["passed"] is True,
+        "at_least_10000_policy_paths": policy_audit["summary"]["paths"] >= 10000,
+        "all_95pct_lower_limits_exceed_bound": policy_audit["summary"]["minimum_ci95_low_to_registered_bound"] > 1.0,
+        "exact_sphere_actions": policy_audit["summary"]["maximum_action_norm_error"] < 1e-12,
+        "clairvoyant_control_exits_nonzero": clairvoyant.returncode != 0 and clairvoyant_output["passed"] is False,
+    }
+    policy_evidence = {
+        "claim": 4,
+        "status": "FAITHFUL_CORROBORATION",
+        "scope": "direct full-sphere checks of four history-measurable policy families; not evidence for the universal any-policy quantifier by itself",
+        "experiment": policy_audit,
+        "independent_checker": policy_checker_output,
+        "negative_control": {
+            "exit_code": clairvoyant.returncode,
+            "output": clairvoyant_output,
+            "expected": "nonzero because a clairvoyant action violates policy measurability and falls below the positive bound",
+        },
+        "gates": policy_gates,
+        "compute": cpu,
+        "runtime_seconds": time.perf_counter() - started,
+    }
+    print("BEGIN_ARTIFACT claim-4/policy_rank_audit.json")
+    print(json.dumps(policy_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claim-4/policy_rank_audit.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values())
     print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)
