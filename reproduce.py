@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import math
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+SOURCE = {
+    "arxiv": "2601.02022v2",
+    "retrieved_utc_date": "2026-08-02",
+    "source_url": "https://export.arxiv.org/e-print/2601.02022v2",
+    "source_sha256": "8c7ea48b9aec7f923ee9f6e32fbf40a8fda705b20007b6e90b06ba050765507a",
+    "html_url": "https://ar5iv.labs.arxiv.org/html/2601.02022",
+    "html_sha256": "b50c0fb047a6cb6caef759af6bf30c111ca055c7a7c7a29e856df89dbf2b5d15",
+    "anchor": "analysis.tex:166-185; HTML #Thmtheorem3",
+}
+
+
+def cpu_metadata() -> dict[str, object]:
+    affinity = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None
+    return {
+        "estimated_cores_required": 1,
+        "selected_flavor": "cpu-upgrade",
+        "documented_flavor_allocation": "8 vCPU, 32 GB RAM, no accelerator",
+        "os_cpu_count": os.cpu_count(),
+        "affinity_cpu_count": affinity,
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "nvidia_smi_present": shutil.which("nvidia-smi") is not None,
+    }
+
+
+def literal_claim_three_witness() -> dict[str, float | int | bool]:
+    dimension = 12
+    horizon = 12
+    epsilon = 1e-6
+    p = 1.0
+    lhs = dimension / epsilon
+    logdet = dimension * math.log((1.0 + epsilon) / epsilon)
+    truncated_rhs = 2.0 * logdet
+    correction = 1.5 * dimension * (1.0 / epsilon - 1.0 / (1.0 + epsilon))
+    full_rhs = truncated_rhs + correction
+    return {
+        "dimension": dimension,
+        "horizon": horizon,
+        "epsilon": epsilon,
+        "p": p,
+        "V0_positive_definite": epsilon > 0,
+        "max_u_norm": 1.0,
+        "potential_lhs": lhs,
+        "logdet": logdet,
+        "registered_truncated_rhs": truncated_rhs,
+        "paper_trace_correction": correction,
+        "paper_full_rhs": full_rhs,
+        "truncated_violation_factor": lhs / truncated_rhs,
+        "paper_full_ratio": lhs / full_rhs,
+    }
+
+
+def run_checker(mode: str) -> tuple[int, dict[str, object]]:
+    completed = subprocess.run(
+        [sys.executable, "independent_checker.py", "--mode", mode],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    output = json.loads(completed.stdout)
+    return completed.returncode, output
+
+
+def main() -> None:
+    started = time.perf_counter()
+    witness = literal_claim_three_witness()
+    checker_code, checker = run_checker("full")
+    rejected_code, rejected = run_checker("rejected-truncated")
+    gates = {
+        "source_pin_recorded": len(SOURCE["source_sha256"]) == 64,
+        "all_registered_assumptions_hold": bool(
+            witness["V0_positive_definite"]
+            and witness["max_u_norm"] <= 1.0
+            and 0.0 <= witness["p"] <= 1.0
+        ),
+        "literal_registered_bound_is_violated": (
+            witness["potential_lhs"] > witness["registered_truncated_rhs"]
+        ),
+        "complete_paper_bound_holds_on_same_witness": (
+            witness["potential_lhs"] <= witness["paper_full_rhs"]
+        ),
+        "independent_checker_passes": checker_code == 0 and checker["passed"] is True,
+        "rejected_truncated_verifier_exits_nonzero": (
+            rejected_code != 0 and rejected["passed"] is False
+        ),
+        "no_gpu_hardware_visible": shutil.which("nvidia-smi") is None,
+    }
+    elapsed = time.perf_counter() - started
+    evidence = {
+        "campaign": "Prior Diffusiveness and Regret reproduction",
+        "baseline_git_parent": "b520eb78a12fd448cb070486d791552b8c25fdcc",
+        "fixed_command": "uv sync --frozen --no-dev && uv run --frozen --no-sync python reproduce.py",
+        "source": SOURCE,
+        "claim": {
+            "id": 3,
+            "registered_quantifier": "For every positive-definite V0, every sequence with ||u_t||_2<=1, and every p in [0,1]",
+            "registered_predicate": "sum ||u_t||_(V_t^-1)^(2p) <= 2^p T^(1-p) (log(det(V_T)/det(V0)))^p",
+            "paper_deviation": "Lemma 3 adds 3/(2p)[Tr(V0^-p)-Tr(VT^-p)], with its stated p=0 limit.",
+            "verdict": "FALSIFIED",
+            "scope": "The literal registered log-determinant-only statement is falsified; the full universal paper lemma is not claimed verified by one witness.",
+        },
+        "witness": witness,
+        "independent_checker": checker,
+        "negative_control": {
+            "name": "rejected logdet-only verifier",
+            "exit_code": rejected_code,
+            "output": rejected,
+            "expected": "nonzero because the registered truncated inequality is false on the witness",
+        },
+        "gates": gates,
+        "all_gates_pass": all(gates.values()),
+        "compute": cpu_metadata(),
+        "runtime_seconds": elapsed,
+    }
+    print("BEGIN_ARTIFACT claim-3/raw_output.json")
+    print(json.dumps(evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claim-3/raw_output.json")
+    print("EVAL claim=3 verdict=FALSIFIED all_gates_pass=" + str(evidence["all_gates_pass"]))
+    if not evidence["all_gates_pass"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+

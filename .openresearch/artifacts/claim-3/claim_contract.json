@@ -1,0 +1,11 @@
+{
+  "claim_id": 3,
+  "registered_statement": "For positive-definite V0, rank-one updates V_{t+1}=V_t+u_tu_t^T with ||u_t||_2<=1, and p in [0,1], the potential is bounded by the log-determinant term 2^p T^(1-p)(log(det(V_T)/det(V0)))^p.",
+  "domain": "d,T positive integers; V0 positive definite; u_t in R^d with Euclidean norm at most one; p in [0,1]",
+  "quantifier": "universal",
+  "machine_predicate": "lhs <= registered_truncated_rhs",
+  "valid_falsification": "one witness satisfying every assumption with lhs > registered_truncated_rhs",
+  "paper_statement_difference": "The source adds the nonnegative trace correction 3/(2p)[Tr(V0^-p)-Tr(VT^-p)] and specifies its p=0 limit.",
+  "planned_verdict": "FALSIFIED if the independent witness checker exits successfully"
+}
+
