@@ -350,7 +350,11 @@ def main() -> None:
     )
     release_gates = {
         "evaluator_visible_candidate_passes": release_checked.returncode == 0 and release_output["passed"] is True,
-        "marimo_notebook_passes": notebook_checked.returncode == 0,
+        "marimo_notebook_passes": (
+            notebook_checked.returncode == 0
+            and not notebook_checked.stdout.strip()
+            and not notebook_checked.stderr.strip()
+        ),
     }
     release_evidence = {
         "release_verifier": release_output,
