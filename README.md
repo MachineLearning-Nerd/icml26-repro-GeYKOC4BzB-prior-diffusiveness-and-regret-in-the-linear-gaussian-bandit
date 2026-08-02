@@ -7,6 +7,7 @@ We tested all five registered claims for [*Prior Diffusiveness and Regret in the
 The evidence replaces the historical coordinate-arm proxies with source-pinned derivations, continuous Euclidean-ball Thompson sampling (5,280 paths and 3,532,800 decisions), exact rational/symbolic certificates, a 12,800-path lower-bound policy audit, and genuinely non-Gaussian strongly-log-concave prior/noise experiments. All research compute ran on Hugging Face `cpu-upgrade` (8 vCPU, 32 GB, no accelerator) with the fixed command below and a locked Python 3.12 `uv` environment.
 
 - [Illustrated technical report](reports/prior-diffusiveness/report.md)
+- [Post-release verification and accounting](reports/prior-diffusiveness/release.md)
 - [Self-contained marimo notebook](notebooks/prior_diffusiveness.py)
 - [Candidate evaluator pages](candidate/hf/pages/current/page.md)
 
