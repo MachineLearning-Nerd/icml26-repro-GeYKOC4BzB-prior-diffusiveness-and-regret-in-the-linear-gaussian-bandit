@@ -1,0 +1,8 @@
+{
+  "claim": 5,
+  "quantifier": "For every finite horizon under the stated strongly-log-concave model",
+  "assumptions": "Sigma0^-1-strongly-log-concave prior, sigma^-2-strongly-log-concave iid noise, actions in r B_2^d, exact posterior Thompson sampling",
+  "predicate": "Bayesian regret is at most a universal numerical constant times the sum of a d sigma sqrt(T) C2 term, an r sqrt(d) Tr(Sigma0^(1/2)) C1 term, and an r sqrt(Tr(Sigma0)) tail term",
+  "accepted_evidence": "independently reconstructed symbolic derivation of posterior curvature, concentration, and the additive algebra",
+  "negative_control": "Laplace prior/noise must be rejected because it is not strongly log-concave"
+}

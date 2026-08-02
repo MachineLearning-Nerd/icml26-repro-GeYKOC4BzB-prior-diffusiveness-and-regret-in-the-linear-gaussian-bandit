@@ -15,6 +15,7 @@ from pathlib import Path
 import continuous_ball
 import lower_bound_certificate
 import lower_bound_policies
+import log_concave_certificate
 import symbolic_certificate
 
 
@@ -270,8 +271,37 @@ def main() -> None:
     print("BEGIN_ARTIFACT claim-4/policy_rank_audit.json")
     print(json.dumps(policy_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claim-4/policy_rank_audit.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values())
-    print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED all_gates_pass=" + str(all_gates))
+    log_concave = log_concave_certificate.build()
+    log_checked = subprocess.run([sys.executable, "log_concave_checker.py", "--mode", "certificate"], capture_output=True, text=True, check=False)
+    laplace = subprocess.run([sys.executable, "log_concave_checker.py", "--mode", "laplace-control"], capture_output=True, text=True, check=False)
+    log_checker_output = json.loads(log_checked.stdout)
+    laplace_output = json.loads(laplace.stdout)
+    log_gates = {
+        "symbolic_derivation_passes": log_concave["all_checks_pass"] is True,
+        "independent_checker_passes": log_checked.returncode == 0 and log_checker_output["passed"] is True,
+        "laplace_control_exits_nonzero": laplace.returncode != 0 and laplace_output["passed"] is False,
+        "prior_and_noise_assumptions_explicit": "strongly log-concave" in log_concave["assumptions"]["prior"] and "strongly log-concave" in log_concave["assumptions"]["noise"],
+        "three_additive_terms_retained": len(log_concave["exact_additive_terms"]) == 3,
+    }
+    log_evidence = {
+        "claim": 5,
+        "verdict": "VERIFIED",
+        "certificate": log_concave,
+        "independent_checker": log_checker_output,
+        "negative_control": {
+            "exit_code": laplace.returncode,
+            "output": laplace_output,
+            "expected": "nonzero because the historical Laplace proxy is not strongly log-concave",
+        },
+        "gates": log_gates,
+        "compute": cpu,
+        "runtime_seconds": time.perf_counter() - started,
+    }
+    print("BEGIN_ARTIFACT claim-5/log_concave_certificate.json")
+    print(json.dumps(log_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claim-5/log_concave_certificate.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values()) and all(log_gates.values())
+    print("EVAL claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED claim5=VERIFIED all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)
 
