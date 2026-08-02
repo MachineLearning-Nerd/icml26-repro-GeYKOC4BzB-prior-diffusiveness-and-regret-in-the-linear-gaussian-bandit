@@ -92,7 +92,11 @@ def build() -> dict[str, object]:
         "all_exact_updates_remain_positive_definite": all(item["updated_covariance_positive_definite"] for item in woodbury),
         "source_formula_has_three_positive_terms": all(row["minimax_term"] > 0 and row["prior_trace_term"] > 0 and row["tail_term"] > 0 for row in formula_rows),
         "legacy_burnin_has_exact_sqrt_T_factor": all(abs(row["legacy_burnin_scale"] / row["corollary_burnin_scale"] - math.sqrt(row["T"])) < 1e-12 for row in formula_rows),
-        "source_trace_term_implies_corollary_scale": all(sum(math.sqrt(float(value)) for value in row["eigenvalues"]) <= math.sqrt(row["d"] * sum(float(value) for value in row["eigenvalues"])) + 1e-12 for row in formula_rows),
+        "source_trace_term_implies_corollary_scale": all(
+            sum(math.sqrt(float(Fraction(value))) for value in row["eigenvalues"])
+            <= math.sqrt(row["d"] * sum(float(Fraction(value)) for value in row["eigenvalues"])) + 1e-12
+            for row in formula_rows
+        ),
     }
     return {
         "status": "PROOF_DEPENDENCY_CERTIFICATE",
@@ -104,4 +108,3 @@ def build() -> dict[str, object]:
         "checks": checks,
         "all_checks_pass": all(checks.values()),
     }
-
