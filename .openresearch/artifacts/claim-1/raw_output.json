@@ -1,0 +1,1 @@
+{"paths":5280,"cells":33,"decisions":3532800,"max_mean_regret_to_exact_bound":0.07928440022299424,"max_relative_ci95_halfwidth":0.07820246578843285,"adaptive_slopes":[0.56861764,0.47905924,0.32772337],"frozen_slopes":[1.0140684,0.99971807,0.99646625]}

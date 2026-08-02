@@ -1,0 +1,13 @@
+{
+  "paper": "2601.02022v2",
+  "space_id": "DineshAI/GeYKOC4BzB",
+  "previous_live_score": "4/10",
+  "judge_head_before_release": "ece69339b06de162a46dac71bdb14aa326119546",
+  "forecast_only": true,
+  "conservative_projected_score_range": "8-10/10",
+  "best_supported_possible_score": "10/10",
+  "claims": {"1": "VERIFIED", "2": "VERIFIED", "3": "FALSIFIED", "4": "VERIFIED", "5": "VERIFIED"},
+  "all_scientific_gates_pass": true,
+  "winning_git_sha": "dc846a196fbe617be155d4a1cd8025e41fa43622",
+  "winning_run_id": "9f5f4163-9715-45c8-acc5-d019631e4dac"
+}

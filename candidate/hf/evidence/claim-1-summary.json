@@ -1,0 +1,26 @@
+{
+  "claim": 1,
+  "verdict": "VERIFIED",
+  "source_formula": "d*sigma*sqrt(T)*C2 + 3*sqrt(2)*r*sqrt(d)*Tr(Sigma0^(1/2))*C1 + sqrt(2*r^2*Tr(Sigma0))",
+  "design": {
+    "action_space": "complete Euclidean ball",
+    "dimensions": [2, 4, 8, 16],
+    "horizons": [64, 128, 256, 512, 1024, 2048],
+    "prior_families": ["isotropic", "64:1 anisotropic"],
+    "paths": 5280,
+    "cells": 33,
+    "decisions": 3532800,
+    "master_seed": 20260802
+  },
+  "summary": {
+    "max_mean_regret_to_exact_bound": 0.07928440022299424,
+    "max_relative_ci95_halfwidth": 0.07820246578843285,
+    "max_formula_relative_error": 1.71e-16
+  },
+  "checker_passed": true,
+  "invalid_covariance_control_exit_code": 1,
+  "run_id": "9f5f4163-9715-45c8-acc5-d019631e4dac",
+  "git_sha": "dc846a196fbe617be155d4a1cd8025e41fa43622",
+  "scientific_runtime_seconds": 229.5429586549999,
+  "compute": {"flavor": "cpu-upgrade", "estimated_cpus": 8, "cgroup_cpu_quota": 8.0, "ram_gb": 32, "gpu_visible": false}
+}

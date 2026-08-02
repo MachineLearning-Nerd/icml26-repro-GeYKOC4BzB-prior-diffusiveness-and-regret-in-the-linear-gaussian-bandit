@@ -1,0 +1,19 @@
+{
+  "all_gates_pass": true,
+  "independent_checkers": {
+    "claim_1_formula": {"passed": true, "max_relative_error": 1.71e-16},
+    "claim_2_symbolic": {"passed": true},
+    "claim_3_fraction": {"passed": true},
+    "claim_4_formula": {"passed": true, "cases": 1638},
+    "claim_4_policy": {"passed": true, "max_formula_error": 2.220446049250313e-16},
+    "claim_5_curvature": {"passed": true, "curvature_cases": 140, "factorization_cases": 30},
+    "claim_5_grid": {"passed": true}
+  },
+  "negative_controls": {
+    "registered_claim_3_truncated_verifier": {"expected_exit": 1, "actual_exit": 1, "passed": false},
+    "indefinite_covariance": {"expected_exit": 1, "actual_exit": 1, "passed": false},
+    "missing_full_sphere": {"expected_exit": 1, "actual_exit": 1, "passed": false},
+    "clairvoyant_policy": {"expected_exit": 1, "actual_exit": 1, "passed": false, "regret": 0.0, "bound": 0.22507907903927651},
+    "laplace_strong_log_concavity": {"expected_exit": 1, "actual_exit": 1, "passed": false}
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"Laplace admission","exit_code":1,"passed":false,"expected":"nonzero because Laplace density is not strongly log-concave"}

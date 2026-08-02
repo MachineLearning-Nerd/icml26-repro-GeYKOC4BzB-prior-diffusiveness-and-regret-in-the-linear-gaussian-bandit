@@ -335,7 +335,36 @@ def main() -> None:
     print("BEGIN_ARTIFACT claim-5/non_gaussian_grid.json")
     print(json.dumps(non_gaussian_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claim-5/non_gaussian_grid.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values()) and all(log_gates.values()) and all(non_gaussian_gates.values())
+    release_checked = subprocess.run(
+        [sys.executable, "release_verifier.py"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    release_output = json.loads(release_checked.stdout)
+    notebook_checked = subprocess.run(
+        [sys.executable, "-m", "marimo", "check", "notebooks/prior_diffusiveness.py"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    release_gates = {
+        "evaluator_visible_candidate_passes": release_checked.returncode == 0 and release_output["passed"] is True,
+        "marimo_notebook_passes": notebook_checked.returncode == 0,
+    }
+    release_evidence = {
+        "release_verifier": release_output,
+        "marimo_check": {
+            "exit_code": notebook_checked.returncode,
+            "stdout": notebook_checked.stdout,
+            "stderr": notebook_checked.stderr,
+        },
+        "gates": release_gates,
+    }
+    print("BEGIN_ARTIFACT release/release_gates.json")
+    print(json.dumps(release_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT release/release_gates.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values()) and all(lower_gates.values()) and all(policy_gates.values()) and all(log_gates.values()) and all(non_gaussian_gates.values()) and all(release_gates.values())
     print("EVAL claim1=VERIFIED claim2=VERIFIED claim3=FALSIFIED claim4=VERIFIED claim5=VERIFIED all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)

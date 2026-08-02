@@ -1,0 +1,6 @@
+claim,canonical_page,code_visible,data_inline,raw_link,checker,control,exact_claim_tested,reviewer_verdict
+1,pages/claim-1/page.md,yes,yes,yes,yes,yes,yes,VERIFIED
+2,pages/claim-2/page.md,yes,yes,yes,yes,yes,yes,VERIFIED
+3,pages/claim-3/page.md,yes,yes,yes,yes,yes,yes,FALSIFIED
+4,pages/claim-4/page.md,yes,yes,yes,yes,yes,yes,VERIFIED
+5,pages/claim-5/page.md,yes,yes,yes,yes,yes,yes,VERIFIED

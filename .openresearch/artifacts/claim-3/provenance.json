@@ -1,0 +1,1 @@
+{"command":"uv sync --frozen --no-dev && uv run --frozen --no-sync python reproduce.py","git_sha":"dc846a196fbe617be155d4a1cd8025e41fa43622","run_id":"9f5f4163-9715-45c8-acc5-d019631e4dac","seed":20260802,"compute":{"backend":"hf","flavor":"cpu-upgrade","estimated_cpus":8,"actual_cgroup_cpus":8.0,"gpu":false},"runtime_seconds":229.5429586549999,"lock":"uv.lock"}

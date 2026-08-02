@@ -1,0 +1,1 @@
+{"exact_spectrum_horizon_cases":144,"independent_exact_cases":1638,"coordinate_subspaces":"exhaustive d=2..8","policy_paths":12800,"policy_cells":80,"minimum_ci95_low_to_registered_bound":4.286181046296937,"maximum_action_norm_error":3.3306690738754696e-16}

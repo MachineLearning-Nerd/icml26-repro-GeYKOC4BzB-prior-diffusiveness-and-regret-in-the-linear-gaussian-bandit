@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "title": "Repro - Prior Diffusiveness and Regret in the Linear-Gaussian Bandit",
+  "emoji": "🎯",
+  "space_id": "DineshAI/GeYKOC4BzB",
+  "paper": "arXiv:2601.02022v2",
+  "tags": ["icml2026-repro", "paper-GeYKOC4BzB"],
+  "updated_at": "2026-08-02T12:00:00+00:00",
+  "root": {
+    "slug": "current",
+    "title": "Current claim-by-claim reproduction",
+    "file": "pages/current/page.md",
+    "children": [
+      {"slug": "claim-1", "title": "Current Claim 1 — VERIFIED", "file": "pages/claim-1/page.md", "children": []},
+      {"slug": "claim-2", "title": "Current Claim 2 — VERIFIED", "file": "pages/claim-2/page.md", "children": []},
+      {"slug": "claim-3", "title": "Current Claim 3 — FALSIFIED", "file": "pages/claim-3/page.md", "children": []},
+      {"slug": "claim-4", "title": "Current Claim 4 — VERIFIED", "file": "pages/claim-4/page.md", "children": []},
+      {"slug": "claim-5", "title": "Current Claim 5 — VERIFIED", "file": "pages/claim-5/page.md", "children": []},
+      {"slug": "method", "title": "Method, command, and environment", "file": "pages/method/page.md", "children": []},
+      {"slug": "report", "title": "Illustrated report", "file": "pages/report/page.md", "children": []},
+      {"slug": "visibility", "title": "Evaluator visibility matrix", "file": "pages/visibility/page.md", "children": []},
+      {"slug": "release", "title": "Release and forecast", "file": "pages/release/page.md", "children": []},
+      {"slug": "historical-index", "title": "Historical rejected baseline — index", "file": "pages/index.md", "children": []},
+      {"slug": "overview", "title": "Historical rejected baseline — overview", "file": "pages/overview/page.md", "children": []},
+      {"slug": "claims", "title": "Historical rejected baseline — claims", "file": "pages/claims/page.md", "children": []},
+      {"slug": "evidence", "title": "Historical rejected baseline — evidence", "file": "pages/evidence/page.md", "children": []},
+      {"slug": "verification-run", "title": "Historical rejected baseline — verification run", "file": "pages/verification-run/page.md", "children": []},
+      {"slug": "conclusion", "title": "Historical rejected baseline — conclusion", "file": "pages/conclusion/page.md", "children": []}
+    ]
+  },
+  "agent_view_tokens": 12000,
+  "revision": "release-candidate-2026-08-02"
+}

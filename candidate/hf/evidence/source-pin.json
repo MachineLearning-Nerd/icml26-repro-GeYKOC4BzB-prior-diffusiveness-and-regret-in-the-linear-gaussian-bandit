@@ -1,0 +1,11 @@
+{
+  "arxiv": "2601.02022v2",
+  "source_url": "https://export.arxiv.org/e-print/2601.02022v2",
+  "retrieved_date": "2026-08-02",
+  "user_agent": "Mozilla/5.0 OpenResearch-Reproduction/1.0",
+  "source_sha256": "8c7ea48b9aec7f923ee9f6e32fbf40a8fda705b20007b6e90b06ba050765507a",
+  "pdf_sha256": "eb6bb9016a687f8cc72a7c07ef18a5fd9db40eb01d77c3180f7babc8f6ded0e8",
+  "html_url": "https://ar5iv.labs.arxiv.org/html/2601.02022",
+  "html_sha256": "b50c0fb047a6cb6caef759af6bf30c111ca055c7a7c7a29e856df89dbf2b5d15",
+  "anchors": {"claim_1": "analysis.tex:1-42", "claim_2": "analysis.tex:44-68", "claim_3": "analysis.tex:166-185", "claim_4": "lower-bounds.tex:25-45; proof-lower-bound.tex:1-267", "claim_5": "log-concave.tex:1-67; proof-log-concave.tex:1-190"}
+}

@@ -1,0 +1,1 @@
+{"name":"indefinite covariance","exit_code":1,"passed":false,"expected":"nonzero because the covariance violates the theorem domain"}

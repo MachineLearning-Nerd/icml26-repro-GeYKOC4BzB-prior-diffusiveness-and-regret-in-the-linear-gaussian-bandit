@@ -1,0 +1,16 @@
+{
+  "claim": 4,
+  "verdict": "VERIFIED",
+  "registered_formula": "r/(pi||tau||_2) sum_{i=2}^{min(T,d)} (i-1) tau_i^2",
+  "stronger_source_formula": "r/(pi||tau||_2) sum_{i=2}^{d} min(i-1,T) tau_i^2",
+  "universal_derivation_steps": ["support function", "conditional orthogonality", "inverse-norm Cauchy-Schwarz", "Gaussian absolute-moment trace bound", "rank-t precision update", "Weyl interlacing", "Jensen", "sum reindexing"],
+  "exact_spectrum_horizon_cases": 144,
+  "independent_exact_cases": 1638,
+  "coordinate_rank_subspaces": "exhaustive for d=2..8",
+  "policy_audit": {"paths": 12800, "cells": 80, "policies": ["thompson", "posterior-mean", "coordinate-cycle", "random-sphere"], "min_ci95_low_to_bound": 4.286181046296937, "max_action_norm_error": 3.3306690738754696e-16},
+  "checkers_passed": true,
+  "missing_sphere_control_exit_code": 1,
+  "clairvoyant_control_exit_code": 1,
+  "run_id": "9f5f4163-9715-45c8-acc5-d019631e4dac",
+  "git_sha": "dc846a196fbe617be155d4a1cd8025e41fa43622"
+}

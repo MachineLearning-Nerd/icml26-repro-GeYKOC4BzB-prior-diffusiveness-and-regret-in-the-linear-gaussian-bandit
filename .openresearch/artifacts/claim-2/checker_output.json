@@ -1,0 +1,1 @@
+{"passed":true,"identity":"d sum(lambda_i)-(sum sqrt(lambda_i))^2=sum_{i<j}(sqrt(lambda_i)-sqrt(lambda_j))^2","symbolic_templates_checked":12,"legacy_sqrt_T_multiplier_exact":true}
