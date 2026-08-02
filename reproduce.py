@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import continuous_ball
+import symbolic_certificate
 
 
 SOURCE = {
@@ -128,6 +129,17 @@ def main() -> None:
         "all_observed_means_below_source_bound": continuous["summary"]["max_regret_to_exact_theorem_1_bound"] < 1.0,
         "diffuse_excess_stays_on_additive_scale_on_grid": continuous["summary"]["max_diffuse_excess_to_additive_burnin"] < 2.0,
     }
+    certificate = symbolic_certificate.build()
+    checked = subprocess.run([sys.executable, "symbolic_checker.py", "--mode", "certificate"], capture_output=True, text=True, check=False)
+    invalid = subprocess.run([sys.executable, "symbolic_checker.py", "--mode", "invalid-covariance"], capture_output=True, text=True, check=False)
+    checker_output = json.loads(checked.stdout)
+    invalid_output = json.loads(invalid.stdout)
+    certificate_gates = {
+        "symbolic_certificate_passes": certificate["all_checks_pass"] is True,
+        "independent_checker_passes": checked.returncode == 0 and checker_output["passed"] is True,
+        "invalid_covariance_control_exits_nonzero": invalid.returncode != 0 and invalid_output["passed"] is False,
+        "full_trace_correction_is_retained": any(item["step"] == 5 and "complete Lemma 3" in item["statement"] for item in certificate["proof_dependencies"]),
+    }
     elapsed = time.perf_counter() - started
     claim3_evidence = {
         "campaign": "Prior Diffusiveness and Regret reproduction",
@@ -152,6 +164,7 @@ def main() -> None:
         },
         "gates": claim3_gates,
         "all_gates_pass": all(claim3_gates.values()),
+        "compute": cpu,
         "compute": cpu,
         "runtime_seconds": elapsed,
     }
@@ -178,8 +191,23 @@ def main() -> None:
     print("BEGIN_ARTIFACT claims-1-2/continuous_ball.json")
     print(json.dumps(upper_evidence, indent=2, sort_keys=True))
     print("END_ARTIFACT claims-1-2/continuous_ball.json")
-    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values())
-    print("EVAL claim=3 verdict=FALSIFIED claim1=SCOPED_CORROBORATION claim2=SCOPED_CORROBORATION all_gates_pass=" + str(all_gates))
+    certificate_evidence = {
+        "claims": {
+            "1": {"status": "PROOF_DEPENDENCY_CERTIFICATE", "basis": "source-exact theorem chain reconstructed; probabilistic lemmas dependency-audited"},
+            "2": {"status": "SYMBOLICALLY_VERIFIED", "basis": "trace Cauchy-Schwarz is a sum-of-squares identity and the sqrt(T)-free additive term follows exactly"},
+        },
+        "certificate": certificate,
+        "independent_checker": checker_output,
+        "negative_control": {"exit_code": invalid.returncode, "output": invalid_output, "expected": "nonzero because an indefinite covariance violates the theorem domain"},
+        "gates": certificate_gates,
+        "runtime_seconds": elapsed,
+        "compute": cpu,
+    }
+    print("BEGIN_ARTIFACT claims-1-2/symbolic_certificate.json")
+    print(json.dumps(certificate_evidence, indent=2, sort_keys=True))
+    print("END_ARTIFACT claims-1-2/symbolic_certificate.json")
+    all_gates = claim3_evidence["all_gates_pass"] and all(upper_gates.values()) and all(certificate_gates.values())
+    print("EVAL claim=3 verdict=FALSIFIED claim1=RECONSTRUCTED_DERIVATION_AND_SCOPED_CORROBORATION claim2=VERIFIED all_gates_pass=" + str(all_gates))
     if not all_gates:
         raise SystemExit(1)
 

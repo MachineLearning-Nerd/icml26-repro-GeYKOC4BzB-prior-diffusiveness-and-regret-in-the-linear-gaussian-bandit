@@ -10,4 +10,3 @@
 - Independent checker and failing control: `../../../independent_checker.py`
 
 The current result supersedes the old aggregate `Verification run`, which is retained later as **Historical rejected baseline**.
-
