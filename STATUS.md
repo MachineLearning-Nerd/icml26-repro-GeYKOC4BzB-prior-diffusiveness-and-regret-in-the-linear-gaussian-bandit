@@ -9,8 +9,8 @@ Former GitHub repository: https://github.com/MachineLearning-Nerd/icml26-repro-G
 Target GitHub repository: https://github.com/MachineLearning-Nerd/icml26-prior-diffusiveness-linear-gaussian-bandit
 Canonical branch: main
 
-Current phase: documentation_and_branch_normalization
-Publication status: README, claim ledger, branch audit, and status metadata prepared; history and remote branch cleanup pending
+Current phase: published_and_verified
+Publication status: normalized repository published and remote branch cleanup verified; no new scientific run was started
 Compute policy: historical evidence used HF cpu-upgrade with 8 cgroup-confirmed CPUs and no accelerator; no new expensive run is authorized by this cleanup
 
 Source pin:
@@ -27,4 +27,4 @@ Claim status:
 - Claim 4: VERIFIED universal lower-bound reconstruction and independent policy audit
 - Claim 5: VERIFIED strong-log-concavity reconstruction and non-Gaussian audit
 
-The current main branch contains the latest publication surface. Fourteen historical experiment branch pointers are documented in branch-audit.md and will be retired after the audit is committed.
+The current main branch contains the latest publication surface. Fourteen historical experiment branch pointers are documented in branch-audit.md and were retired after the audit was committed.
