@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "paper": "arXiv:2601.02022v2",
+  "phase": "documentation_and_branch_normalization",
+  "next_action": "commit_documentation_then_normalize_history_and_remote_branches",
+  "active_run_ids": [],
+  "completed_milestones": [
+    "source_pin_and_claim_contracts_present",
+    "claims_1_2_4_5_symbolic_and_empirical_evidence_present",
+    "claim_3_registered_witness_and_paper_distinction_present",
+    "independent_checkers_and_negative_controls_present",
+    "claim_ledger_written",
+    "branch_audit_written"
+  ],
+  "failed_attempts": [],
+  "claim_attempt_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1
+  },
+  "last_checkpoint": "2026-08-13T00:00:00Z",
+  "last_known_git_commit": "f6552b5",
+  "publication_allowed": true,
+  "compute_policy": "historical HF cpu-upgrade evidence only; no GPU, paid, or remote rerun without explicit authorization",
+  "former_repository": "icml26-repro-GeYKOC4BzB-prior-diffusiveness-and-regret-in-the-linear-gaussian-bandit",
+  "target_repository": "icml26-prior-diffusiveness-linear-gaussian-bandit",
+  "canonical_branch": "main",
+  "historical_remote_branch_count": 14,
+  "claim_statuses": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "FALSIFIED_REGISTERED_PREDICATE",
+    "4": "VERIFIED",
+    "5": "VERIFIED"
+  }
+}
