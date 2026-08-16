@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "repository": "MachineLearning-Nerd/icml26-prior-diffusiveness-linear-gaussian-bandit",
+  "previous_repository": "MachineLearning-Nerd/icml26-repro-GeYKOC4BzB-prior-diffusiveness-and-regret-in-the-linear-gaussian-bandit",
+  "paper": {
+    "title": "Prior Diffusiveness and Regret in the Linear-Gaussian Bandit",
+    "arxiv": "2601.02022v2",
+    "openreview": "GeYKOC4BzB",
+    "authors": [
+      "Yifan Zhu",
+      "John C. Duchi",
+      "Benjamin Van Roy"
+    ],
+    "collection_label": "ICML 2026"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "paper_anchor": "Theorem 1; analysis.tex:1-42",
+      "status": "VERIFIED",
+      "producer": [
+        "continuous_ball.py",
+        "symbolic_certificate.py",
+        "upper_bound_checker.py",
+        "reproduce.py"
+      ],
+      "evidence": [
+        "candidate/hf/evidence/claim-1-summary.json",
+        ".openresearch/artifacts/claim-1/checker_output.json",
+        ".openresearch/artifacts/claim-1/negative_control.json"
+      ],
+      "limitation": "Independent proof-dependency reconstruction and finite continuous-ball corroboration; not a formal proof."
+    },
+    {
+      "id": "C2",
+      "paper_anchor": "Corollary 2; analysis.tex:44-68",
+      "status": "VERIFIED",
+      "producer": [
+        "symbolic_certificate.py",
+        "symbolic_checker.py",
+        "continuous_ball.py",
+        "reproduce.py"
+      ],
+      "evidence": [
+        "candidate/hf/evidence/claim-2-sweep.csv",
+        ".openresearch/artifacts/claim-2/checker_output.json",
+        ".openresearch/artifacts/claim-2/negative_control.json"
+      ],
+      "limitation": "Exact trace identity plus finite adaptive/frozen controls; slopes are not an asymptotic proof."
+    },
+    {
+      "id": "C3",
+      "paper_anchor": "Registered predicate; Lemma 3 at analysis.tex:166-185",
+      "status": "FALSIFIED_REGISTERED_PREDICATE",
+      "producer": [
+        "independent_checker.py",
+        "reproduce.py"
+      ],
+      "evidence": [
+        "candidate/hf/evidence/claim-3-witness.json",
+        ".openresearch/artifacts/claim-3/checker_output.json",
+        ".openresearch/artifacts/claim-3/negative_control.json"
+      ],
+      "limitation": "Falsifies the literal logdet-only registration; the complete paper lemma with its trace correction remains distinct."
+    },
+    {
+      "id": "C4",
+      "paper_anchor": "Theorem 6; lower-bounds.tex:25-45 and proof-lower-bound.tex:1-267",
+      "status": "VERIFIED",
+      "producer": [
+        "lower_bound_certificate.py",
+        "lower_bound_checker.py",
+        "lower_bound_policies.py",
+        "rank_audit_checker.py"
+      ],
+      "evidence": [
+        "candidate/hf/evidence/claim-4-summary.json",
+        ".openresearch/artifacts/claim-4/checker_output.json",
+        ".openresearch/artifacts/claim-4/policy_EVAL.md"
+      ],
+      "limitation": "Universal proof-dependency reconstruction plus finite policy corroboration; not a kernel proof."
+    },
+    {
+      "id": "C5",
+      "paper_anchor": "Theorem 9; log-concave.tex:1-67 and proof-log-concave.tex:1-190",
+      "status": "VERIFIED",
+      "producer": [
+        "log_concave_certificate.py",
+        "log_concave_checker.py",
+        "non_gaussian_grid.py",
+        "non_gaussian_checker.py"
+      ],
+      "evidence": [
+        "candidate/hf/evidence/claim-5-grid.csv",
+        ".openresearch/artifacts/claim-5/checker_output.json",
+        ".openresearch/artifacts/claim-5/grid_EVAL.md"
+      ],
+      "limitation": "Finite non-Gaussian corroboration and reconstructed theorem structure; the source constant is unspecified."
+    }
+  ],
+  "attribution": {
+    "name": "MachineLearning-Nerd",
+    "email": "MachineLearning-Nerd@users.noreply.github.com",
+    "co_author_trailers_allowed": false
+  }
+}

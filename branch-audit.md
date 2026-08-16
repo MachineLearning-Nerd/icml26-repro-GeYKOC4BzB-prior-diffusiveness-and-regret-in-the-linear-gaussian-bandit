@@ -1,10 +1,10 @@
 # Historical branch audit
 
-The repository had one publication branch and fourteen remote experiment branches before normalization. Every listed branch tip was an ancestor of the pre-normalization main tip f6552b55c0589aae19bb14231bda584b2fbd0adb, so the experiment history is retained by main even after the branch pointers are retired.
+The repository had one publication branch and fourteen remote experiment branches before normalization. Every listed experiment tip was an ancestor of the pre-identity-normalization publication tip ae2be0559c6f31b98bf11010358150cd3a3867bf, so the experiment history is retained by the rewritten main history even after the branch pointers are retired.
 
 | Former branch | Pre-normalization tip | Purpose and recorded outcome | Disposition |
 | --- | --- | --- | --- |
-| main | f6552b55c0589aae19bb14231bda584b2fbd0adb | Final publication surface and post-release verification report. | Keep as canonical main |
+| main | ae2be0559c6f31b98bf11010358150cd3a3867bf | Final publication surface and post-release verification report. | Keep as canonical main |
 | orx/source-and-judged-artifact-baseline | be99d9f5e677a2d5453b2502d008bf87e8742f8a | Pin the source and establish the judged Claim 3 falsification baseline. | Retire pointer; history retained |
 | orx/continuous-ball-thompson-audit | a6be4d127ecf6561f66ce3f3b15b6ad70dedcd58 | Replace coordinate-arm proxies with complete Euclidean-ball Thompson sampling. | Retire pointer; history retained |
 | orx/cumulative-upper-bound-verification | 5d841def056a8e6a8e94254c20ab0e71726a86b3 | Combine the empirical and symbolic upper-bound routes. | Retire pointer; history retained |
@@ -20,6 +20,6 @@ The repository had one publication branch and fourteen remote experiment branche
 | orx/marimo-mf007-clean-release | 52aed02e4a76b3e98d850fc3c2e0154a4cae2631 | Apply the exact Marimo markdown serialization needed by the release gate. | Retire pointer; history retained |
 | orx/strict-warning-free-release-gate | e5909468766cc5d871c18abdb65dccdc51504913 | Require warning-free notebook validation and final release checks. | Retire pointer; history retained |
 
-The branch names were generated experiment labels, not stable public API. The normalized publication surface uses only main. Branch-specific claims and outcomes remain inspectable through this audit, the main history, and the committed evidence paths.
+The branch names were generated experiment labels, not stable public API. The normalized publication surface uses only main. Branch-specific claims and outcomes remain inspectable through this audit, the main history, and the committed evidence paths. The listed experiment SHAs are historical pre-normalization identifiers; the corresponding rewritten commits are reachable from main.
 
-Before normalization, the branch tips were authored with the local Dinesh identity. The final history rewrite will set both author and committer to MachineLearning-Nerd <37579156+MachineLearning-Nerd@users.noreply.github.com> for every reachable commit.
+Identity normalization is complete. Every reachable commit is attributed to MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>; no pending rewrite or public experiment branch remains.

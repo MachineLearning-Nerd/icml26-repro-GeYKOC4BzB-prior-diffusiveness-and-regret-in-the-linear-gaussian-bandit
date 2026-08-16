@@ -109,6 +109,20 @@ The canonical cumulative evidence run is 9f5f4163-9715-45c8-acc5-d019631e4dac at
 | notebooks/prior_diffusiveness.py | Self-contained Marimo notebook. |
 | branch-audit.md | Historical branch purposes and normalization record. |
 
+## Audit dossier
+
+The collection audit is split into small, reviewable records:
+
+- [Claim evidence ledger](CLAIM_EVIDENCE.md) — exact claim contracts, producers, evidence, verdicts, and limitations.
+- [Source audit](SOURCE_AUDIT.md) — paper identity, source pins, implementation provenance, and scope boundaries.
+- [Branch audit](BRANCH_AUDIT.md) — canonical branch policy and the purpose of every retired experiment branch.
+- [Environment](ENVIRONMENT.md) — fixed command, historical run metadata, dependencies, and evidence hashes.
+- [Audit report](REPORT.md) — the final interpretation and publication boundary.
+- [Citation](CITATION.cff) — machine-readable citation metadata.
+- [Author thank-you note](AUTHOR_THANK_YOU.md) — attribution and independence statement.
+- [claims.json](claims.json) and [EVIDENCE_MANIFEST.json](EVIDENCE_MANIFEST.json) — machine-readable claim and provenance records.
+- [verify_final.py](verify_final.py) — dependency-free fail-closed repository verifier.
+
 ## Reproduce the recorded workflow
 
 From a clean environment with the locked dependencies:
@@ -133,7 +147,7 @@ For focused reading:
 
 The normalized repository has one canonical branch: main. The former orx/ experiment pointers were temporary research labels, not stable public interfaces. Their purposes and tip commits are preserved in [branch-audit.md](branch-audit.md), while the commits remain reachable through the main history.
 
-Every reachable commit after normalization is attributed to MachineLearning-Nerd <37579156+MachineLearning-Nerd@users.noreply.github.com>. Historical evidence files intentionally retain the pre-normalization scientific SHA for provenance.
+Every reachable commit in this publication is attributed to MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>. Historical evidence files intentionally retain the pre-normalization scientific SHA for provenance.
 
 ## Limitations
 

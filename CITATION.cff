@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this audit or its recorded outputs, please cite the paper and this repository."
+title: "ICML 2026 Prior Diffusiveness and Regret Audit"
+version: "1.0.0"
+date-released: 2026-08-17
+authors:
+  - name: MachineLearning-Nerd
+repository-code: "https://github.com/MachineLearning-Nerd/icml26-prior-diffusiveness-linear-gaussian-bandit"
+url: "https://github.com/MachineLearning-Nerd/icml26-prior-diffusiveness-linear-gaussian-bandit"
+references:
+  - type: article
+    title: "Prior Diffusiveness and Regret in the Linear-Gaussian Bandit"
+    authors:
+      - given-names: Yifan
+        family-names: Zhu
+      - given-names: John C.
+        family-names: Duchi
+      - given-names: Benjamin
+        family-names: Van Roy
+    year: 2026
+    url: "https://arxiv.org/abs/2601.02022"
+    identifiers:
+      - type: arxiv
+        value: "2601.02022"

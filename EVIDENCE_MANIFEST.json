@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "repository": "MachineLearning-Nerd/icml26-prior-diffusiveness-linear-gaussian-bandit",
+  "source": {
+    "arxiv": "2601.02022v2",
+    "source_sha256": "8c7ea48b9aec7f923ee9f6e32fbf40a8fda705b20007b6e90b06ba050765507a",
+    "html_sha256": "b50c0fb047a6cb6caef759af6bf30c111ca055c7a7c7a29e856df89dbf2b5d15"
+  },
+  "recorded_runs": [
+    {
+      "run_id": "9f5f4163-9715-45c8-acc5-d019631e4dac",
+      "command": "uv sync --frozen --no-dev && uv run --frozen --no-sync python reproduce.py",
+      "source_sha": "dc846a196fbe617be155d4a1cd8025e41fa43622",
+      "backend": "hf/cpu-upgrade",
+      "cpus": 8,
+      "gpu": false,
+      "runtime_seconds": 229.5429586549999
+    }
+  ],
+  "content_addressed_artifacts": [
+    {"path": "candidate/hf/evidence/final-verdict.json", "sha256": "c14e49bce9247a9e1c26a2c186e7782bc916d1f934c4b208d8df498c6c4e955e"},
+    {"path": "candidate/hf/evidence/claim-1-summary.json", "sha256": "88575de7c8bc6a8521a795a24c9668e853ff67130fe7a7159ec73840d57bae85"},
+    {"path": "candidate/hf/evidence/claim-2-sweep.csv", "sha256": "d4fe34fd391a5598969015d1dbe587f723424f83d77c7062f85ea6794bba2e35"},
+    {"path": "candidate/hf/evidence/claim-3-witness.json", "sha256": "86e2c65c6b3628c32bb9248d2f1e4bd85e6ea99a656073f5ee757dc9822216e5"},
+    {"path": "candidate/hf/evidence/claim-4-summary.json", "sha256": "6714993f98c301efdce8ab6a1bb16fe716e65edb0551381e0326fdd2e30484f6"},
+    {"path": "candidate/hf/evidence/claim-5-grid.csv", "sha256": "7012bf181cc0926432cf47efacb0227d608eb24d92b8b0a9b0d9d77e181b79a1"},
+    {"path": "candidate/hf/evidence/run-metadata.json", "sha256": "85447d8cb3a1805ce264ddcc67f8759ead7b5eb60b70c91dd5b9d0d0d59d566b"},
+    {"path": "candidate/hf/evidence/source-pin.json", "sha256": "a9bb13550ea040698c48e332ee90db0a7e882aa0d160ddbea23ef58bd63829fb"},
+    {"path": "candidate/hf/logbook.json", "sha256": "99a49049970fcd347121d16fd85c1670baa4d1df6183477ce879a29a84e4e0b9"}
+  ],
+  "required_audit_files": [
+    "README.md",
+    "STATUS.md",
+    "CLAIM_EVIDENCE.md",
+    "SOURCE_AUDIT.md",
+    "BRANCH_AUDIT.md",
+    "ENVIRONMENT.md",
+    "REPORT.md",
+    "AUTHOR_THANK_YOU.md",
+    "CITATION.cff",
+    "claims.json",
+    "EVIDENCE_MANIFEST.json",
+    "verify_final.py"
+  ],
+  "branches": {
+    "expected_final": ["main"],
+    "historical_remote_branch_count": 14,
+    "legacy_prefixes_removed": ["orx/"],
+    "legacy_refs_are_provenance_only": true
+  },
+  "external_evaluation_boundary": {
+    "current_score_claim": null,
+    "historical_score": "4/10",
+    "forecast_is_not_a_judge_result": true
+  },
+  "attribution": {
+    "name": "MachineLearning-Nerd",
+    "email": "MachineLearning-Nerd@users.noreply.github.com",
+    "author_and_committer_required": true,
+    "co_author_trailers_allowed": false
+  }
+}
